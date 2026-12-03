@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDCOVER — cover the word</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">W</span> WORDCOVER</div>
+    <div class="top-mid" id="topMode">Cover the word</div>
+    <div class="top-stats">
+      <span class="stat"><span class="stat-label">Score</span> <span id="hudScore" class="stat-num">0</span></span>
+      <span class="stat"><span class="stat-label">Best</span> <span id="hudBest" class="stat-num">0</span></span>
+      <span class="stat" id="timerWrap" hidden><span class="stat-label">Time</span> <span id="hudTime" class="stat-num">90</span></span>
+      <button id="topMenuBtn" class="btn ghost small" title="Back to the menu">Menu</button>
+      <button id="muteBtn" class="icon-btn" title="Mute">♪</button>
+    </div>
+  </header>
+
+  <!-- Title / how-to-play screen -->
+  <section id="titleScreen" class="screen">
+    <h1 class="title-word">WORD<span class="gold">COVER</span></h1>
+    <p class="tagline">One big word hides dozens of smaller ones. Find them, and cover every letter.</p>
+    <div class="demo-word" id="demoWord"></div>
+    <div class="howto">
+      <div class="howto-col">
+        <h2>How to play</h2>
+        <ol>
+          <li><b>Type letters</b> or <b>click the tiles</b> to spell a word from the big word.</li>
+          <li><b>Enter</b> to submit. Words must be 3–8 letters, real English, and fit inside the big word.</li>
+          <li>Every word you find <b>covers its letters</b> in the big word. Cover <b>all of them</b> — and find at least <b>8 words</b> in Cover mode — to finish the round.</li>
+          <li>The <b class="gold-text">gold letter</b> doubles the points of any word that uses it. Long words and rare letters pay more.</li>
+        </ol>
+      </div>
+      <div class="howto-col">
+        <h2>Pick a mode</h2>
+        <div class="mode-list">
+          <button class="mode-btn" data-mode="cover"><b>Cover</b><span>3 rounds, no clock. Cover all three words.</span></button>
+          <button class="mode-btn" data-mode="blitz"><b>Blitz</b><span>90 seconds. Cover a word, win +8s. Score attack.</span></button>
+          <button class="mode-btn" data-mode="zen"><b>Zen</b><span>Endless words, no clock, no pressure.</span></button>
+        </div>
+        <p class="keys">Keys: <b>letters</b> spell · <b>Enter</b> submit · <b>Backspace</b> undo · <b>Esc</b> clear · <b>?</b> hint · <b>R</b> restart</p>
+      </div>
+    </div>
+    <p class="footnote">64 big words · 9,000+ playable words · no network, no install — just type.</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="playScreen" class="screen" hidden>
+    <div class="round-line">
+      <span id="roundLabel">Round 1 of 3</span>
+      <span id="coverLabel">Cover every letter</span>
+      <span class="streak" id="streakLabel">Streak ×1.0</span>
+    </div>
+    <div class="cover-bar"><div id="coverFill"></div><span id="coverText">0 / 13 letters covered</span></div>
+    <div id="sourceTiles" class="source-tiles"></div>
+    <div id="guessTray" class="guess-tray"><span class="tray-hint">Type or click tiles to spell a word…</span></div>
+    <div id="feedback" class="feedback">Find a word hidden in the big word.</div>
+    <div class="play-bottom">
+      <div class="found-panel">
+        <h3>Found words <span id="foundCount">0</span></h3>
+        <ul id="foundList"></ul>
+      </div>
+      <div class="side-panel">
+        <h3>Round</h3>
+        <p class="side-line"><span id="wordsLabel">Words to find:</span> <b id="wordsLeft">?</b></p>
+        <p class="side-line">Gold letter: <b id="goldLetter" class="gold-text">–</b> doubles points</p>
+        <p class="side-line">Hints left: <b id="hintsLeft">3</b></p>
+        <div class="btn-row">
+          <button id="hintBtn" class="btn">Hint (?)</button>
+          <button id="clearBtn" class="btn">Clear (Esc)</button>
+          <button id="skipBtn" class="btn">Skip word −150</button>
+        </div>
+        <p class="side-note">A word must be 3–8 letters, in the dictionary, and use only letters from the big word.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Round-complete overlay -->
+  <section id="roundScreen" class="screen overlay" hidden>
+    <div class="panel">
+      <h1 id="roundTitle">Word complete!</h1>
+      <p id="roundSub" class="panel-sub"></p>
+      <div id="roundStats" class="stat-grid"></div>
+      <button id="nextBtn" class="btn big">Next word →</button>
+    </div>
+  </section>
+
+  <!-- Game-over overlay -->
+  <section id="overScreen" class="screen overlay" hidden>
+    <div class="panel">
+      <h1 id="overTitle">Game over</h1>
+      <p id="overSub" class="panel-sub"></p>
+      <div id="overStats" class="stat-grid"></div>
+      <div class="btn-row center">
+        <button id="againBtn" class="btn big">Play again (R)</button>
+        <button id="menuBtn" class="btn big ghost">Change mode</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
